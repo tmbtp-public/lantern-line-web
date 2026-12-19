@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lantern Line — the Keeper of the Lantern House</title>
+<meta name="description" content="A browser line to the Keeper of the Lantern House, a character from the tabletop RPG Nine Days of Salt. Show her your character sheet and she will read it.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffca7a'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <h1>The Lantern Line</h1>
+    <p>Nine Days of Salt · the Keeper of the Lantern House answers</p>
+  </div>
+  <div class="mode" id="mode" title="Where the words come from">…</div>
+</header>
+
+<main class="layout">
+  <section class="line" aria-label="Conversation">
+    <div id="thread" class="thread" aria-live="polite"></div>
+
+    <div id="thinking" class="thinking" hidden>
+      <span class="wick"></span> the lamp leans closer…
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label class="photo" for="photo" title="Show her your character sheet">
+        <span aria-hidden="true">◉</span><span class="photo-text">show your sheet</span>
+      </label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+      <label class="sr" for="say">What you say</label>
+      <textarea id="say" rows="1" placeholder="Say what you came for…" maxlength="1200"></textarea>
+      <button id="send" type="submit">Speak</button>
+    </form>
+    <p class="hint">Photograph a character sheet, a character card or a page of the book. If she cannot read it, she will tell you which part defeated her.</p>
+  </section>
+
+  <aside class="ledger" aria-label="The ledger">
+    <h2>The ledger</h2>
+    <dl>
+      <dt>Name</dt><dd id="l-name">not given</dd>
+      <dt>Visits</dt><dd id="l-visits">1</dd>
+      <dt>Letters</dt><dd id="l-letters">0</dd>
+    </dl>
+    <h3>Debts</h3>
+    <ul id="l-debts" class="debts"><li class="empty">nothing against your name</li></ul>
+    <div id="sheet-card" class="sheet-card" hidden>
+      <h3>What she read</h3>
+      <p id="sheet-desc" class="sheet-desc"></p>
+      <dl id="sheet-facts"></dl>
+    </div>
+    <button id="reset" class="reset" type="button">Start again</button>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Inference on <strong>Nebius Token Factory</strong> · <span id="model-name">nvidia/Nemotron-3.5-Super-VL</span></span>
+  <span class="dot">·</span>
+  <a href="https://github.com/tmbtp-public/lantern-line-web">source</a>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

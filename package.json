@@ -1,0 +1,16 @@
+{
+  "name": "lantern-line-web",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "The Lantern Line, web edition: the Keeper of the Lantern House answers in a browser, reads a photographed character sheet with a vision model, and keeps the ledger of what you owe.",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/unit.js",
+    "smoke": "node test/http.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {}
+}
