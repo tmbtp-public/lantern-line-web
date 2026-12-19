@@ -49,6 +49,7 @@ badge in the header reads `OFFLINE STAND-IN · NO KEY` whenever the model is not
 | `NEBIUS_MODEL` | `nvidia/Nemotron-3.5-Super-VL` | The model that both talks and reads photographs. |
 | `PORT` | `8100` | HTTP port. |
 | `LANTERN_DATA_DIR` | `./data` | Where per-visitor state is written. |
+| `BASE_PATH` | empty | Serve the app under a path prefix, for hosts that give you a subdirectory instead of a domain. |
 
 Everything the model sees is built in `lib/prompt.js`; every call to it goes through the
 one function in `lib/model.js`. Changing provider is a base URL and a key.
@@ -67,6 +68,13 @@ one function in `lib/model.js`. Changing provider is a base URL and a key.
    never a sheet.
 
 A sheet is a convenience, never a gate: you can play the whole visit without one.
+
+## Deploying
+
+It is a plain Node process: run `node server.js` behind any reverse proxy, or use a host
+that runs Node directly (the public demo runs on alwaysdata as a Node.js site, at a path
+prefix, with `BASE_PATH` set). State is one JSON file in `LANTERN_DATA_DIR`, so a host with
+a persistent home directory needs no database.
 
 ## Layout
 

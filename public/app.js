@@ -157,7 +157,7 @@ form.addEventListener("submit", async (event) => {
   addYou(text);
   setBusy(true);
   try {
-    handleAnswer(await post("/api/turn", { text }));
+    handleAnswer(await post("api/turn", { text }));
   } catch (err) {
     addNote(err.message);
   } finally {
@@ -205,7 +205,7 @@ photoInput.addEventListener("change", async () => {
   setBusy(true);
   try {
     const image = await shrink(file);
-    handleAnswer(await post("/api/photo", { image }));
+    handleAnswer(await post("api/photo", { image }));
   } catch (err) {
     addNote(err.message);
   } finally {
@@ -216,7 +216,7 @@ photoInput.addEventListener("change", async () => {
 // ---------- starting ----------
 
 resetBtn.addEventListener("click", async () => {
-  await post("/api/reset", {});
+  await post("api/reset", {});
   thread.replaceChildren();
   sheetCard.hidden = true;
   await start();
@@ -224,7 +224,7 @@ resetBtn.addEventListener("click", async () => {
 
 async function start() {
   try {
-    const res = await fetch("/api/session");
+    const res = await fetch("api/session");
     const data = await res.json();
     setMode(data.mode, data.model);
     drawLedger(data.ledger);

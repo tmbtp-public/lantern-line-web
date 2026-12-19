@@ -27,6 +27,9 @@ const MAX_BODY = 8 * 1024 * 1024; // a phone photo, with room to spare
 const MAX_TURNS = 80;
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 const COOKIE = "lantern_session";
+// Optional path prefix, for hosts that serve the app under a subdirectory
+// rather than at the root of a domain. Empty means root.
+const BASE_PATH = (process.env.BASE_PATH || "").replace(/\/+$/, "");
 
 // ---------- sessions ----------
 
@@ -221,6 +224,18 @@ function ensureSession(req, res) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+
+  // Serve under a path prefix when one is configured. Tolerant of hosts that
+  // strip the prefix themselves: either way the routes below see "/...".
+  if (BASE_PATH) {
+    if (url.pathname === BASE_PATH) {
+      res.writeHead(301, { Location: `${BASE_PATH}/` });
+      return res.end();
+    }
+    if (url.pathname.startsWith(`${BASE_PATH}/`)) {
+      url.pathname = url.pathname.slice(BASE_PATH.length) || "/";
+    }
+  }
 
   if (req.method === "GET" && url.pathname === "/health") {
     return send(res, 200, { ok: true, model: modelName(), mode: hasKey() ? "nebius" : "stand-in" });
