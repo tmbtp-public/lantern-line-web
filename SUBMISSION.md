@@ -58,6 +58,13 @@ fix it. That is a designed state, not an error.
   deliberate. The rules allow one Nebius product, and a demo that has to stay reachable
   through judging is better served by a cheap host than by a GPU that would run out.
 
+### When the model is unavailable
+
+If the key is missing or Token Factory does not answer, the app does not pretend: it falls
+back to a small offline stand-in, says so in the header (`offline stand-in · no key`), and
+every route, the page and the tests keep working. A judge who opens the URL on a bad day
+sees that label, not a mock-up dressed up as a model.
+
 ## Partner track
 
 **Best Use of NVIDIA — Nemotron 3.5 Super VL.** The model is not decoration here: the whole
